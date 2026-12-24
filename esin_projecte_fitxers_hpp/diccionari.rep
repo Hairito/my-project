@@ -1,0 +1,96 @@
+// ============================================================================
+//  diccionari.rep
+//
+//  REPRESENTACIÓ: Arbre ternari de cerca (Ternary Search Tree, TST)
+//  augmentat amb el nombre de paraules de cada subarbre.
+//
+//  Cada node guarda una lletra c i tres fills:
+//    - esq : subarbre amb les lletres < c a la mateixa posició (germans),
+//    - dre : subarbre amb les lletres > c a la mateixa posició (germans),
+//    - cen : subarbre amb les lletres de la posició següent (fills de c).
+//  El camp fi indica que el camí arrel..node (prenent la lletra dels nodes
+//  on hem baixat pel fill central, més la del propi node) forma una paraula.
+//  El camp nsub és el nombre de paraules que tenen el seu camí de cerca dins
+//  del subarbre ternari arrelat en aquest node (comptant esq, cen, dre i el
+//  propi node):  nsub(x) = nsub(esq) + [fi] + nsub(cen) + nsub(dre).
+//
+//  La paraula buida SEMPRE pertany al diccionari (ho diu l'especificació):
+//  no es guarda a l'arbre, sinó que es compta implícitament a _num.
+//
+//  Invariants:
+//    * Les claus de cada "llista de germans" (subarbre per esq/dre) formen
+//      un BST respecte de c; per tant un recorregut en inordre
+//      (esq, node, cen, dre) dóna les paraules en ordre lexicogràfic.
+//    * _num == 1 + nsub(_arrel)   (1 per la paraula buida).
+//    * Totes les lletres són majúscules 'A'..'Z'.
+//
+//  COSTOS (n = nombre de paraules, L = longitud d'una paraula,
+//          sigma = 26 mida de l'alfabet, N = nombre de nodes <= suma de L):
+//    insereix / prefix          : O(L * sigma) cas pitjor, ~O(L + log n)
+//                                 en mitjana (els BST de germans tenen com a
+//                                 molt 26 elements).
+//    operator[]                 : O(L * sigma) gràcies a nsub (sense nsub
+//                                 seria Theta(n) perquè caldria recórrer en
+//                                 inordre fins a la i-èsima paraula).
+//    satisfan_patro             : proporcional als nodes compatibles amb el
+//                                 patró (es poden subarbres sencers).
+//    llista_paraules            : Theta(N).
+//    num_pal                    : Theta(1).
+//    còpia / destrucció         : Theta(N).
+//    Espai                      : Theta(N) nodes de mida constant
+//                                 (1 char + 1 bool + 1 nat + 3 punters).
+//
+//  ALTERNATIVES CONSIDERADES:
+//    1) Vector ordenat de strings: cerca O(L log n), operator[] O(1)
+//       però insereix Theta(n) (desplaçaments). Amb diccionaris "gegantins"
+//       construïts paraula a paraula el cost total seria Theta(n^2). A més,
+//       prefix necessitaria L cerques binàries i satisfan_patro no podria
+//       podar: hauria de mirar totes les paraules -> Theta(n L).
+//    2) BST/AVL de strings (o std::set): insereix O(L log n), però prefix i
+//       satisfan_patro tampoc poden aprofitar els prefixos comuns.
+//    3) Taula de dispersió: cerca exacta O(L) però no manté l'ordre
+//       (operator[], llistes ordenades i patrons serien Theta(n log n) o
+//       Theta(n L)) i no permet respondre prefix eficientment.
+//    4) Trie amb vector de 26 fills per node: mateixos costos asimptòtics que
+//       el TST (fins i tot millor constant en temps: O(L)), però cada node
+//       ocupa 26 punters (208 bytes en 64 bits) i la majoria són nuls; per
+//       a diccionaris gegantins la memòria es multiplica per ~5-6 respecte
+//       del TST. Amb costos temporals asimptòtics iguals triem l'opció amb
+//       millor espai i igual de senzilla.
+//    5) Trie primer-fill/germà-dret (llistes de germans ordenades): igual de
+//       compacte, però buscar un germà és lineal (fins a 26 passos) mentre
+//       que al TST és un BST. El TST és el mateix codi amb una comparació més.
+//  Per tant el TST augmentat és la millor opció global per als patrons d'ús
+//  del Penjat (moltes consultes per patró, accés aleatori per índex i
+//  insercions).
+// ============================================================================
+
+struct node {
+  char c;        // lletra d'aquest node
+  bool fi;       // cert sii hi acaba una paraula
+  nat nsub;      // nombre de paraules dins del subarbre ternari
+  node* esq;     // germans amb lletra menor
+  node* cen;     // següent lletra de la paraula
+  node* dre;     // germans amb lletra major
+  explicit node(char ch);
+};
+
+node* _arrel;    // arrel del TST (nullptr si només hi ha la paraula buida)
+nat _num;        // nombre de paraules, incloent-hi la paraula buida
+
+// ----- Mètodes privats auxiliars (implementats a diccionari.cpp) -----------
+
+// Retorna una còpia de l'arbre t (nullptr si t és nul).
+static node* copia(const node* t);
+
+// Allibera tots els nodes de l'arbre t.
+static void destrueix(node* t) noexcept;
+
+// Afegeix a L, en ordre, totes les paraules de t de longitud >= k.
+// pref conté les lletres del camí fins a t.
+static void recull(const node* t, nat k, string& pref, list<string>& L);
+
+// Afegeix a L, en ordre, les paraules de t que satisfan el patró m a partir
+// de la posició d (m[i] és una màscara de bits de les lletres admeses).
+static void cerca_patro(const node* t, const vector<unsigned int>& m, nat d,
+                        string& pref, list<string>& L);
