@@ -1,9 +1,7 @@
 #include "word_toolkit.hpp"
 
 /*
-Retorna cert si i només si les lletres de l’string s estan en ordre lexicogràfic ascendent.
-
-Explicació: Comprova que cada parell de caràcters adjacents del string s compleixi s[i] <= s[i+1], si algun 
+Comprova que cada parell de caràcters adjacents del string s compleixi s[i] <= s[i+1], si algun 
 caràcter supera el següent, la cadena no és canònica i s'atura la cerca.
 
 Cost asimptòtic: O(n), on n és la mida del string s.
@@ -20,13 +18,7 @@ bool word_toolkit::es_canonic(const string& s) noexcept {
 }
 
 /*
-Retorna el caràcter que no apareix a l’string excl i és el més freqüent en la llista de paraules
-L, sent L una llista no buida de paraules formades exclusivament amb lletres majúscules de
-la ’A’ a la ’Z’—excloses la ’Ñ’, ’Ç’, majúscules accentuades, .... En cas d’empat, retorna
-el caràcter alfabèticament menor. Si l’string excl inclou totes les lletres de la ’A’ a la ’Z’
-es retorna el caràcter ’\0’.
-
-Explicació: Ordena una còpia de excl ordenada per avançar de manera sincronitzada amb el recorregut alfabètic de 
+Ordena una còpia de excl ordenada per avançar de manera sincronitzada amb el recorregut alfabètic de 
 'A' a 'Z' (char c) per ometre les lletres excloses. Per a cada lletra candidata, compta les seves 
 aparicions en totes les paraules de la llista L i es queda amb la de freqüència més alta.
 
