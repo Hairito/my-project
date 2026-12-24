@@ -1,0 +1,6 @@
+
+diccionari _d; 		// Diccionari associat
+nat _k;				// Longitud paraula
+char *_solucio;		// Paraula a identificar
+nat _rondes;		// Nombre de rondes
+string _lerrors;	// Lletres erronies
