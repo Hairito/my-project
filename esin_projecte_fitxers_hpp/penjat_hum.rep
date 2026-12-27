@@ -1,0 +1,6 @@
+diccionari _d; 		// Diccionari associat
+string _paraula;	// Paraula diccionari
+char *_solucio;		// Paraula a identificar
+nat _rondes;		// Nombre de rondes
+string _lerrors;	// Lletres erronies
+nat _num_err;		// Errors maxims
