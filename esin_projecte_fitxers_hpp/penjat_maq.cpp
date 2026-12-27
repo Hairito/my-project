@@ -127,11 +127,15 @@ Cost asimptotic: O()
 */
 void penjat_maq::solucions_candidates(list<string>& candidates, char& seg_intent) const {
 	string s;
-	vector<string> v(_k, "ABCDEFGHIJKLMNOPQRSTVWXYZ");
+	const string abc = "ABCDEFGHIJKLMNOPQRSTVWXYZ";
+	vector<string> v(_k);
 	for (nat i = 0; i < _k; i++) {
 		if (_solucio[i] != '_') {
 			v[i].assign(1, _solucio[i]);
 			s += _solucio[i];
+		}
+		else {
+			v[i] = abc;
 		}
 	}
 	_d.satisfan_patro(v, candidates);
