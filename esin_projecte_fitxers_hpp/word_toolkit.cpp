@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "word_toolkit.hpp"
 
 /*

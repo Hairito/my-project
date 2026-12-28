@@ -391,9 +391,11 @@ void tracta_obte_par(gen_driver& dr) {
 void joc_penjat_maq(gen_driver& dr) {
   diccionari* pD = dr.object<diccionari>(1);
   penjat_maq A(*pD);
-  dr.get_ostream() << "Pensa una palabra" << endl;
+  dr.get_ostream() << "Pensa una paraula" << endl;
   dr.get_ostream() << "Quantes lletres te? "; 
-  nat k; char c; dr.get_istream() >> k; 
+  nat k; 
+  char c; 
+  dr.get_istream() >> k; 
   A.nova_paraula(k);
   bool fi = false;
   nat encerts = 0;
@@ -408,30 +410,31 @@ void joc_penjat_maq(gen_driver& dr) {
       dr.get_ostream() << " (" << A.nr_errors() << " lletres)" << endl;
       fi = true;
     } 
-    if (encerts == k) {
+    else if (encerts == k) {
       string s = sols.front();
       dr.get_ostream() << "La paraula que has pensat es: " << s << endl;
       dr.get_ostream() << "Rondes: " << A.nr_rondes(); 
       dr.get_ostream() << "  Errors: " << A.errors();
-      dr.get_ostream() << " (" << A.nr_errors() << " letras)" << endl;
+      dr.get_ostream() << " (" << A.nr_errors() << " lletres)" << endl;
       fi = true;
     }
     if (!fi) {
       dr.get_ostream() << A.reconstruccio_parcial() << endl;
       dr.get_ostream() << "Conte la lletra " << c << "? (s/N)" << endl;
-      char resp; dr.get_istream() >> resp;
+      char resp; 
+      dr.get_istream() >> resp;
       vector<nat> on;
       if (resp == 's') {
-	dr.get_ostream() << "En quines posicions?"; 
+	      dr.get_ostream() << "En quines posicions?"; 
         dr.get_ostream() << " (nums. del 1 a k,";
         dr.get_ostream() << " separats per espais, 0 final)" << endl;
         nat x;
-        cin >> x;
+        dr.get_istream() >> x;
         while (x != 0) { 
-	  ++encerts;
-	  on.push_back(x - 1);
-	  cin >> x;
-	}
+	        ++encerts;
+      	  on.push_back(x - 1);
+	        dr.get_istream() >> x;
+	      }
       }
       A.registra_ronda(c, on);
     }

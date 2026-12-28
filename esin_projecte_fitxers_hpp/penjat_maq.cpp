@@ -58,9 +58,7 @@ Destructora
 Cost asimptotic: O(1)
 */
 penjat_maq::~penjat_maq() noexcept {
-	if (_solucio != nullptr) {
-		delete[] _solucio;
-	}
+	delete[] _solucio;
 }
 
 /*
@@ -72,6 +70,7 @@ void penjat_maq::nova_paraula(nat k) {
 	_k = k;
 	if (_solucio != nullptr) {
 		delete[] _solucio;
+		_solucio = nullptr;
 	}
 	_solucio = new char[k];
 	for (nat i = 0; i < k; i++) {
@@ -83,17 +82,15 @@ void penjat_maq::nova_paraula(nat k) {
 
 /*
 Primer comproba si el caracter c es troba entre 'A' i 'Z' i si es una lletra repetida. 
-Després, si on.size() == 0 afegeix c a _lerrors, si no, comproba si els valors de on es troben entre 0 i k - 1 i 
-afegeix a _solucio c als indexs de on.
+Després, si on.size() == 0 afegeix c a _lerrors, si no, comproba si els valors de on es troben entre 0 i k - 1, no estan 
+repetits i si corresponen a una posicio on ja hi ha una lletra i afegeix a _solucio c als indexs de on.
 
-Cost asimptotic: O(k + m + e)
+Cost asimptotic: O(k + m + n^2)
 */
 void penjat_maq::registra_ronda(char c, const vector<nat>& on) {
 	if (c < 'A' || 'Z' < c) throw (CARACTER_INVALID);
 	for (nat i = 0; i < _k; i++) {
-		if (_solucio[i] != '_') {
-			if (_solucio[i] == c) throw (RONDA_REPETEIX_LLETRA);
-		}
+		if (_solucio[i] == c) throw (RONDA_REPETEIX_LLETRA);
 	}
 	for (nat i = 0; i < _lerrors.size(); i++) {
 		if (_lerrors[i] == c) throw (RONDA_REPETEIX_LLETRA);
@@ -104,6 +101,10 @@ void penjat_maq::registra_ronda(char c, const vector<nat>& on) {
 	else {
 		for (nat i = 0; i < on.size(); i++) {
 			if (on[i] >= _k) throw (POSICIO_INVALIDA);
+			if (_solucio[on[i]] != '_') throw (POSICIO_INVALIDA);
+			for (nat j = i + 1; j < on.size(); j++) {
+				if (on[j] == on[i]) throw (POSICIO_INVALIDA);
+			}
 		}
 		for (nat i = 0; i < on.size(); i++) {
 			_solucio[on[i]] = c;

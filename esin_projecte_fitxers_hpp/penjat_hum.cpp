@@ -45,7 +45,7 @@ void penjat_hum::nova_paraula(nat num_err) {
 	if (pal_d <= 1) throw (DICC_BUIT);
 	random_device rd;
 	mt19937 gen(rd());
-	uniform_int_distributor<nat> dist(0, pal_d - 1);
+	uniform_int_distribution<nat> dist(0, pal_d - 1);
 	nat index = dist(gen);
 	_paraula = _d[index];
 	delete[] _solucio;
