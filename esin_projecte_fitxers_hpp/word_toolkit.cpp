@@ -5,7 +5,7 @@
 Comprova que cada parell de caràcters adjacents del string s compleixi s[i] <= s[i+1], si algun 
 caràcter supera el següent, la cadena no és canònica i s'atura la cerca.
 
-Cost asimptòtic: O(n), on n és la mida del string s.
+Cost asimptòtic (lineal): O(n), on n és la mida del string s.
 */
 bool word_toolkit::es_canonic(const string& s) noexcept {
 	bool canonic = true;
