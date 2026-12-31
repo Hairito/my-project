@@ -88,22 +88,22 @@ repetits i si corresponen a una posicio on ja hi ha una lletra i afegeix a _solu
 Cost asimptotic (quadratic): O(k + m + i^2) sent k els elements de _solucio, m la longitud de _lerrors i i els elements de on.
 */
 void penjat_maq::registra_ronda(char c, const vector<nat>& on) {
-	if (c < 'A' || 'Z' < c) throw error(CARACTER_INVALID, "penjat_maq", "Caracter invalid");
+	if (c < 'A' || 'Z' < c) throw error(CARACTER_INVALID);
 	for (nat i = 0; i < _k; i++) {
-		if (_solucio[i] == c) throw error(RONDA_REPETEIX_LLETRA, "penjat_maq", "Es repeteix una lletra ja registrada");
+		if (_solucio[i] == c) throw error(RONDA_REPETEIX_LLETRA);
 	}
 	for (nat i = 0; i < _lerrors.size(); i++) {
-		if (_lerrors[i] == c) throw error(RONDA_REPETEIX_LLETRA, "penjat_maq", "Es repeteix una lletra ja registrada");
+		if (_lerrors[i] == c) throw error(RONDA_REPETEIX_LLETRA);
 	}
 	if (on.size() == 0) {
 		_lerrors += c;
 	}
 	else {
 		for (nat i = 0; i < on.size(); i++) {
-			if (on[i] >= _k) throw error(POSICIO_INVALIDA, "penjat_maq", "Index invalid");
-			if (_solucio[on[i]] != '_') throw error(POSICIO_INVALIDA, "penjat_maq", "Index invalid");
+			if (on[i] >= _k) throw error(POSICIO_INVALIDA);
+			if (_solucio[on[i]] != '_') throw error(POSICIO_INVALIDA);
 			for (nat j = i + 1; j < on.size(); j++) {
-				if (on[j] == on[i]) throw error(POSICIO_INVALIDA, "penjat_maq", "Index invalid");
+				if (on[j] == on[i]) throw error(POSICIO_INVALIDA);
 			}
 		}
 		for (nat i = 0; i < on.size(); i++) {

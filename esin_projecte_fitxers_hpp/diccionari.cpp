@@ -284,7 +284,7 @@ nat diccionari::num_pal() const noexcept
 string diccionari::operator[](nat i) const
 {
   if (i >= _num) {
-    throw error(INDEX_INCORRECTE, "diccionari", "Index incorrecte.");
+    throw error(INDEX_INCORRECTE);
   }
   if (i == 0) return "";
   --i;

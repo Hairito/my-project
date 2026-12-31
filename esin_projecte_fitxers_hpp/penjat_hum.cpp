@@ -66,9 +66,9 @@ a _paraula i crea un array _solucio de _paraula.size() elements.
 Cost asimptotic: O(k + l * m) sent k la longitud de _paraula i l * m el cost de _d[index].
 */
 void penjat_hum::nova_paraula(nat num_err) {
-	if (num_err == 0) throw error(ERRORS_INCORRECTE, "penjat_hum", "Nombre d'errors no pot zero");
+	if (num_err == 0) throw error(ERRORS_INCORRECTE);
 	nat pal_d = _d.num_pal();
-	if (pal_d <= 1) throw error(DICC_BUIT, "penjat_hum", "Diccionari buit");
+	if (pal_d <= 1) throw error(DICC_BUIT);
 	random_device rd;
 	mt19937 gen(rd());
 	uniform_int_distribution<nat> dist(0, pal_d - 1);
@@ -93,15 +93,15 @@ es crida a reconstruccio_parcial().
 Cost asimptotic (lineal): O(k + m) sent k la longitud de _paraula i m la longitud de _lerrors.
 */
 string penjat_hum::registra_ronda(char c) {
-	if (final()) throw error(PARTIDA_ACABADA, "penjat_hum", "La partida ja s'ha acabat");
-	if (c < 'A' || 'Z' < c) throw error(CARACTER_INVALID, "penjat_hum", "Caracter invalid");
+	if (final()) throw error(PARTIDA_ACABADA);
+	if (c < 'A' || 'Z' < c) throw error(CARACTER_INVALID);
 	for (nat i = 0; i < _paraula.size(); i++) {
 		if (_solucio[i] != '_') {
-			if (_solucio[i] == c) throw error(RONDA_REPETEIX_LLETRA, "penjat_hum", "Es repeteix una lletra ja registrada");
+			if (_solucio[i] == c) throw error(RONDA_REPETEIX_LLETRA);
 		}
 	}
 	for (nat i = 0; i < _lerrors.size(); i++) {
-		if (_lerrors[i] == c) throw error(RONDA_REPETEIX_LLETRA, "penjat_hum", "Es repeteix una lletra ja registrada");
+		if (_lerrors[i] == c) throw error(RONDA_REPETEIX_LLETRA);
 	}
 	bool err = true; // Si c es troba a _paraula llavors err = false.   
 	for (nat i = 0; i < _paraula.size(); i++) {
