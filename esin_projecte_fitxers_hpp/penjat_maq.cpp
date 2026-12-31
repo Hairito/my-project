@@ -118,19 +118,27 @@ Crea un vector v de _k elements amb els elements de _solucio, si _solucio[i] = '
 de la A fins la Z, i crida a satisfan_patro amb v per deixar a candidates posibles solucions. Si a candidates hi ha 
 2 o més paraules crida a la funció mes_frequent i deixa a seg_intent la lletra més frequent, si no seg_intent = '\0'.
 
-Cost asimptotic: O(k) sent k els elements de _solucio + cost satisfan_patro() + cost mes_frequent().
+Cost asimptotic: O(k + s) sent k els elements de _solucio i s la longitud de abc + cost satisfan_patro() + cost mes_frequent().
 */
 void penjat_maq::solucions_candidates(list<string>& candidates, char& seg_intent) const {
-	string s;
-	const string abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+	string abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+	string nou_abc;
+	string excl = _lerrors;
 	vector<string> v(_k);
 	for (nat i = 0; i < _k; i++) {
 		if (_solucio[i] != '_') {
 			v[i].assign(1, _solucio[i]);
-			s += _solucio[i];
+			excl += _solucio[i];
 		}
-		else {
-			v[i] = abc;
+	}
+	for (nat i = 0; i < abc.size(); i++) {
+		if (excl.find(abc[i]) == string::npos) { // string::npos = caracter no trobat
+			nou_abc += abc[i];
+		}
+	}
+	for (nat i = 0; i < _k; i++) {
+		if (_solucio[i] == '_') {
+			v[i] = nou_abc;
 		}
 	}
 	_d.satisfan_patro(v, candidates);
@@ -138,7 +146,7 @@ void penjat_maq::solucions_candidates(list<string>& candidates, char& seg_intent
 		seg_intent = '\0';
 	}
 	else {
-		seg_intent = word_toolkit::mes_frequent(_lerrors + s, candidates);
+		seg_intent = word_toolkit::mes_frequent(excl, candidates);
 	}
 }
 
